@@ -1,7 +1,7 @@
 ---
 title: GOV.UK Knowledge Graph
 weight: 10
-last_reviewed_on: 2026-09-03
+last_reviewed_on: 2026-11-30
 review_in: 18 months
 ---
 
@@ -59,6 +59,8 @@ Different GovGraph tables represent GOV.UK content at different levels.
 | `public.publishing_api_links_current` | Relationships involving current editions | Relationships between content items, including publishing organisations and taxonomy | 
 | `public.publishing_api_unpublishings_current` | Relevant unpublishing records for current content | Redirect, gone and withdrawal analysis | 
 | `public.organisations` | Current English-language GOV.UK organisation records, including organisation attributes and hierarchy and succession relationships | Organisation type, status, acronym, and relationships between organisations |
+| `publisher.editions` | Current and historical edition records from the GOV.UK Mainstream Publisher application | Analysing Publisher content versions, editorial workflow states, assignments and audit information |
+| `publisher.actions` | Workflow actions and requests associated with Mainstream Publisher editions | Analysing Publisher review, fact-checking, assignment, approval, scheduling and publishing activity |
 
 This list is not exhaustive. 
 
@@ -197,7 +199,70 @@ The parents and immediate_successors fields contain directly linked organisation
 
 </details>
 
-Further schemas will be added for commonly used tables. 
+<details markdown="1">
+<summary>publisher.editions</summary>
+
+This table contains current and historical edition records from the GOV.UK Mainstream Publisher application. Each row represents a version of content created or managed in Publisher and includes common content, workflow, assignment and audit information. Earlier editions are retained, with most records in the table having an `archived` workflow state.
+
+| field name | mode | type | description | notes |
+| --- | --- | --- | --- | --- |
+| id | REQUIRED | STRING | The UUID identifying the Publisher edition record in the PostgreSQL database. | |
+| panopticon_id | NULLABLE | STRING | The legacy Panopticon identifier that groups Publisher editions belonging to the same underlying GOV.UK content. | Multiple editions of the same content can share a `panopticon_id`. |
+| version_number | REQUIRED | INTEGER | The sequential version number of the edition within the same underlying Publisher content. | |
+| sibling_in_progress | NULLABLE | INTEGER | The version number of another edition of the same underlying Publisher content that was recorded as being in progress. | The value is stored on a published or archived edition and can remain after the sibling stops being in progress or disappears from the table. |
+| title | NULLABLE | STRING | The title recorded for the Publisher edition. | |
+| in_beta | REQUIRED | BOOLEAN | Indicates whether the edition is marked as beta in Publisher. | |
+| publish_at | NULLABLE | TIMESTAMP | The date and time at which the edition is scheduled to be published. | The value may be retained after the edition moves to another workflow state. |
+| overview | NULLABLE | STRING | The summary or overview text recorded for the edition. | |
+| slug | NULLABLE | STRING | The slug recorded for the content in Publisher, used as the human-readable part of its GOV.UK path. | |
+| rejected_count | REQUIRED | INTEGER | The number of times the edition has been rejected or returned for amendments during the Publisher editorial workflow. | A value greater than zero can remain after the edition progresses to a later workflow state. |
+| asignee | NULLABLE | STRING | The name of the Publisher user who was assigned to the edition. | The field name is spelled `asignee` in the source table. |
+| reviewer | NULLABLE | STRING | Legacy or unused reviewer field. | No populated values were found in the table. |
+| creator | NULLABLE | STRING | The name of the Publisher user who created the edition. | |
+| publisher | NULLABLE | STRING | The name of the Publisher user who published the edition, where recorded. | |
+| archiver | NULLABLE | STRING | The name of the Publisher user who archived the edition, where recorded. | |
+| major_change | REQUIRED | BOOLEAN | Indicates whether the edition is marked as a major change. | |
+| change_note | NULLABLE | STRING | The note describing the change made in this edition, where provided. | A major change should always be accompanied by a change note. |
+| state | REQUIRED | STRING | The editorial workflow state of the Publisher edition. | Observed values are `draft`, `fact_check`, `in_review`, `amends_needed`, `ready`, `scheduled_for_publishing`, `published` and `archived`. |
+| review_requested_at | NULLABLE | TIMESTAMP | The date and time when review or fact checking was requested for the edition, where recorded. | The value can remain populated after the edition has progressed to a later workflow state. |
+| auth_bypass_id | REQUIRED | STRING | A unique identifier for the edition that can be used to allow access to non-public content without authentication. | |
+| owning_org_content_ids | NULLABLE | STRING | The content IDs of government organisations recorded as owning the edition's content, stored as a string representation of an array. | An empty array (`{}`) indicates that no owning organisation is recorded. |
+| mongo_id | NULLABLE | STRING | The identifier of the corresponding edition record in Publisher's former MongoDB database, retained to correlate migrated PostgreSQL editions with their original records. | Null where no former MongoDB edition identifier is recorded. |
+| created_at | REQUIRED | TIMESTAMP | The date and time when the Publisher edition record was created. | |
+| updated_at | REQUIRED | TIMESTAMP | The date and time when the Publisher edition record was last updated. | |
+| editionable_type | REQUIRED | STRING | The type of content-specific Publisher record associated with the edition, such as `GuideEdition`, `AnswerEdition` or `TransactionEdition`. | |
+| editionable_id | REQUIRED | INTEGER | The identifier of the content-specific record associated with the edition. | The value is unique within an `editionable_type` and must be used together with `editionable_type` to identify the record. |
+| assigned_to_id | NULLABLE | INTEGER | The identifier of the Publisher user who was assigned to the edition. | Corresponds to the person named in `asignee`. |
+
+</details>
+
+<details>
+<summary>publisher.actions</summary>
+
+This table contains workflow actions associated with editions managed in the GOV.UK Mainstream Publisher application. Each row represents an action or request relating to an edition, such as requesting review or fact checking, recording an approval, or sending a workflow message. The table includes information about the request type, users involved, comments, timestamps and request-specific details.
+
+| field name | mode | type | description | notes |
+| --- | --- | --- | --- | --- |
+| id | REQUIRED | INTEGER | The unique identifier of the Publisher action record. | |
+| approver_id | NULLABLE | INTEGER | The identifier of the Publisher user who approved the edition, where the action records an approval. | |
+| approved_timestamp | NULLABLE | TIMESTAMP | The date and time when the approval was recorded, where the action records an approval. | |
+| comment_character | NULLABLE | STRING | The free-text comment or message associated with the workflow action, where provided. | Can contain user-entered text or standard system-generated messages. |
+| comment_sanitized | REQUIRED | BOOLEAN | Comment-sanitisation flag. | All observed values are `FALSE`. |
+| request_type | REQUIRED | STRING | The type of Publisher workflow action recorded. | Observed values cover assignment, review, fact checking, amendment requests, notes, version creation, scheduling, publishing and archiving. |
+| request_details | REQUIRED | JSON | For `schedule_for_publishing` actions, the JSON contains `scheduled_time` and the scheduled publication time; other actions contain an empty JSON object. | |
+| email_address | NULLABLE | STRING | The email address to which the fact-check request was sent, where recorded. | Populated only for `send_fact_check` and `fact_check_requested` actions in the observed data. |
+| customised_message | NULLABLE | STRING | The message included with the fact-check request, where provided. | Can contain instructions for reviewing the content and responding with factual corrections. |
+| mongo_id | NULLABLE | STRING | The identifier of the corresponding action record in Publisher's former MongoDB database, retained to correlate migrated action records with their PostgreSQL records. | Null where no former MongoDB action identifier is recorded. |
+| create_at | REQUIRED | TIMESTAMP | The date and time when the Publisher action record was created. | The source field is named `create_at`, not `created_at`. |
+| updated_at | REQUIRED | TIMESTAMP | The date and time when the Publisher action record was last updated. | |
+| edition_id | NULLABLE | STRING | The identifier of the Publisher edition to which the action relates. | Joins to `id` in `publisher.editions`; all observed values matched. |
+| requester_id | NULLABLE | INTEGER | The identifier of the Publisher user who initiated the workflow action or request, where recorded. | `requester_id` and `requester_name` were not populated together in the observed data. |
+| recipient_id | NULLABLE | INTEGER | The identifier of the Publisher user to whom the edition was assigned, where recorded. | Populated exclusively for `assign` actions in the observed data. |
+| requester_name | NULLABLE | STRING | The name of the person who submitted the fact-check response, where recorded. | Populated only on `receive_fact_check` actions in the observed data. |
+
+</details>
+
+Further schemas may be added if requested. 
 
 ## Technical documentation 
 
