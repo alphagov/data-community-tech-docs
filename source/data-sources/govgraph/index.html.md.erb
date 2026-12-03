@@ -1,7 +1,7 @@
 ---
 title: GOV.UK Knowledge Graph
 weight: 10
-last_reviewed_on: 2026-11-30
+last_reviewed_on: 2026-12-03
 review_in: 18 months
 ---
 
@@ -236,7 +236,7 @@ This table contains current and historical edition records from the GOV.UK Mains
 
 </details>
 
-<details>
+<details markdown="1">
 <summary>publisher.actions</summary>
 
 This table contains workflow actions associated with editions managed in the GOV.UK Mainstream Publisher application. Each row represents an action or request relating to an edition, such as requesting review or fact checking, recording an approval, or sending a workflow message. The table includes information about the request type, users involved, comments, timestamps and request-specific details.
@@ -260,9 +260,7 @@ This table contains workflow actions associated with editions managed in the GOV
 | recipient_id | NULLABLE | INTEGER | The identifier of the Publisher user to whom the edition was assigned, where recorded. | Populated exclusively for `assign` actions in the observed data. |
 | requester_name | NULLABLE | STRING | The name of the person who submitted the fact-check response, where recorded. | Populated only on `receive_fact_check` actions in the observed data. |
 
-</details>
-
-Further schemas may be added if requested. 
+</details> 
 
 ## Technical documentation 
 
