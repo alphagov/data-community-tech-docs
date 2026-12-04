@@ -1,7 +1,7 @@
 ---
 title: User feedback data
 weight: 15
-last_reviewed_on: 2026-06-10
+last_reviewed_on: 2026-12-04
 review_in: 6 months
 ---
 
@@ -28,7 +28,7 @@ Clicks on the 'Yes' and 'No' buttons (in response to 'Is this page useful?') are
 
 ### Location
 
-Feedback data is stored in the `govuk-user-feedback.process.govuk_user_feedback` table, in the [GOV.UK User Feedback project](/tools/google-cloud-platform/#projects).
+Feedback data is stored in the `govuk-user-feedback.govuk_feedback_processing_dw_s.feedback_analysed` table, in the [GOV.UK User Feedback project](/tools/google-cloud-platform/#projects).
 
 User Intent Survey data has a 'type' value of `SmartSurvey`. Feedex data has a type value of `ProblemReport`.
 
@@ -59,6 +59,8 @@ Information on the processing of this data can be found [below this page](/data-
 | sentiment | NULLABLE | STRING | Predicted sentiment of feedback response |
 | spam_classification | NULLABLE | STRING | Predicted classification of feedback response as spam/not spam |
 | spam_probability | NULLABLE | FLOAT | Confidence (probability) of spam prediction |
+| response_language | NULLABLE | STRING | The classified language of the raw feedback response. Values are either 'eng' (English) or 'non-eng' (non-English) |
+| batch_processed_ts | NULLABLE | TIMESTAMP | Batch processing timestamp |
 
 ### Retention
 
