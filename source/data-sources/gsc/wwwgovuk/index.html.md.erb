@@ -1,7 +1,7 @@
 ---
 title: GOV.UK Search Console
 weight: 5
-last_reviewed_on: 2026-09-03
+last_reviewed_on: 2026-12-07
 review_in: 18 months
 ---
 
@@ -26,7 +26,7 @@ This data is stored in the europe-west 2 region (London).
 
 The dataset contains two partitioned tables.
 The `searchdata_site_impression` table contains performance data for the GOV.UK property aggregated at the site/property level.
-The `searchdata_url_impression` table contains performance data for aggregated by URL.
+The `searchdata_url_impression` table contains performance data for the GOV.UK property aggregated by URL.
 More information on Search Console data can be found in [Google's documentation](https://support.google.com/webmasters/answer/12917991?hl=en).
 
 ## Schema
@@ -49,49 +49,49 @@ More information on Search Console data can be found in [Google's documentation]
 
 ### URL Impressions
 
-| field name | type | mode |
-| --- | --- | --- |
-| data_date | DATE | YES |
-| site_url | STRING | YES |
-| url | STRING | YES |
-| query | STRING | YES |
-| is_anonymized_query | BOOL | YES |
-| is_anonymized_discover | BOOL | YES |
-| country | STRING | YES |
-| search_type | STRING | YES |
-| device | STRING | YES |
-| is_amp_top_stories | BOOL | YES |
-| is_amp_blue_link | BOOL | YES |
-| is_job_listing | BOOL | YES |
-| is_job_details | BOOL | YES |
-| is_tpf_qa | BOOL | YES |
-| is_tpf_faq | BOOL | YES |
-| is_tpf_howto | BOOL | YES |
-| is_weblite | BOOL | YES |
-| is_action | BOOL | YES |
-| is_events_listing | BOOL | YES |
-| is_events_details | BOOL | YES |
-| is_search_appearance_android_app | BOOL | YES |
-| is_amp_story | BOOL | YES |
-| is_amp_image_result | BOOL | YES |
-| is_video | BOOL | YES |
-| is_organic_shopping | BOOL | YES |
-| is_review_snippet | BOOL | YES |
-| is_special_announcement | BOOL | YES |
-| is_recipe_feature | BOOL | YES |
-| is_recipe_rich_snippet | BOOL | YES |
-| is_subscribed_content | BOOL | YES |
-| is_page_experience | BOOL | YES |
-| is_practice_problems | BOOL | YES |
-| is_math_solvers | BOOL | YES |
-| is_translated_result | BOOL | YES |
-| is_edu_q_and_a | BOOL | YES |
-| is_product_snippets | BOOL | YES |
-| is_merchant_listings | BOOL | YES |
-| is_learning_videos | BOOL | YES |
-| impressions | INT64 | YES |
-| clicks | INT64 | YES |
-| sum_position | INT64 | YES |
+| field name | type | mode | description |
+| --- | --- | --- | --- |
+| data_date | DATE | YES | Date on which the data in the row was generated, in Pacific Time. |
+| site_url | STRING | YES | https://www.gov.uk/ |
+| url | STRING | YES | Full URL of the page the user lands on when they click the search result. |
+| query | STRING | YES | User search query. This is a zero-length string when is_anonymised_query is true. |
+| is_anonymized_query | BOOL | YES | Indicates whether the query has been anonymised to protect user privacy. |
+| is_anonymized_discover | BOOL | YES | Indicates whether the row is below the discover anonymisation threshold. When true, some other fields may be missing to protect user privacy. |
+| country | STRING | YES | Country from which the query was made, in ISO 3166-1 alpha-3 format. |
+| search_type | STRING | YES | Type of Google search associated with the row, such as web, image, video, news, Discover or Google News. |
+| device | STRING | YES | Type of device from which the query was made. |
+| is_amp_top_stories | BOOL | YES | Indicates whether the result appeared as an AMP article in a Top Stories carousel or similar rich search result. |
+| is_amp_blue_link | BOOL | YES | Indicates whether an AMP page appeared as a standard text-and-link search result rather than a rich result. |
+| is_job_listing | BOOL | YES | Indicates whether the result appeared as a job listing in Google Search. |
+| is_job_details | BOOL | YES | Indicates whether the result appeared in the expanded details view for a job posting. |
+| is_tpf_qa | BOOL | YES | Indicates whether the row appears as a Q&A rich result in Google Search. |
+| is_tpf_faq | BOOL | YES | Indicates whether the row appears as an FAQ rich result in Google Search. |
+| is_tpf_howto | BOOL | YES | Indicates whether the row appears as a How-to rich result in Google Search. |
+| is_weblite | BOOL | YES | Indicates whether the row appears with the Web Light search appearance. |
+| is_action | BOOL | YES | Indicates whether the row appears with a media action search appearance. |
+| is_events_listing | BOOL | YES | Indicates whether the row appears in the list view of an event rich result. |
+| is_events_details | BOOL | YES | Indicates whether the row appears in the details view of an event rich result. |
+| is_search_appearance_android_app | BOOL | YES | Indicates whether the row appears with the Android app search appearance. |
+| is_amp_story | BOOL | YES | Indicates whether the result appeared as an AMP Story, a visual story format designed for mobile viewing. |
+| is_amp_image_result | BOOL | YES | Indicates whether an image hosted on an AMP page appeared in search results. |
+| is_video | BOOL | YES | Indicates whether the result appeared as a video result in Google Search. |
+| is_organic_shopping | BOOL | YES | Indicates whether the result appeared in Google's unpaid shopping results. |
+| is_review_snippet | BOOL | YES | Indicates whether the result appeared with a review snippet, such as a rating or review information. |
+| is_special_announcement | BOOL | YES | Indicates whether the result appeared as a Special Announcement rich result. |
+| is_recipe_feature | BOOL | YES | Indicates whether the result appeared using a recipe search feature. |
+| is_recipe_rich_snippet | BOOL | YES | Indicates whether the result appeared as a recipe rich result. |
+| is_subscribed_content | BOOL | YES | Indicates whether the result appeared with the subscribed-content search appearance. |
+| is_page_experience | BOOL | YES | Indicates whether the result was associated with the Page Experience search appearance. |
+| is_practice_problems | BOOL | YES | Indicates whether the result appeared as a practice problem educational search result. |
+| is_math_solvers | BOOL | YES | Indicates whether the result appeared as a math solver search result. |
+| is_translated_result | BOOL | YES | Indicates whether Google displayed a translated version of the result. |
+| is_edu_q_and_a | BOOL | YES | Indicates whether the result appeared as an education Q&A result for answering educational questions. |
+| is_product_snippets | BOOL | YES | Indicates whether the result appeared with product information, such as ratings, reviews, price or availability. |
+| is_merchant_listings | BOOL | YES | Indicates whether the result appeared as a merchant listing containing product or shopping information. |
+| is_learning_videos | BOOL | YES | Indicates whether the result appeared as a learning video result. |
+| impressions | INT64 | YES | The number of impressions for this row. In general, an impression is counted whenever an item appears in the current page of results, regardless of whether the item is scrolled into view. |
+| clicks | INT64 | YES | The number of clicks for this row. For most result types, any click that sends the user away from the Google platform is counted as a click. |
+| sum_position | INT64 | YES | Sum of the highest search-result position of the URL for each impression represented by the row (where zero denotes the top position). When aggregating multiple rows, average position can be calculated as (SUM(sum_position) / SUM(impressions))+ 1. |
 
 ## Retention
 No data retention period has yet been specified in BigQuery.
