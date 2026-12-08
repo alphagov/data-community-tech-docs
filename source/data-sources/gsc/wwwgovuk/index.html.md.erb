@@ -42,7 +42,7 @@ More information on Search Console data can be found in [Google's documentation]
 | --- | --- | --- | --- |
 | data_date | DATE | YES |  Date on which the data in the row was generated, in Pacific Time. |
 | site_url | STRING | YES | https://www.gov.uk/ |
-| query | STRING | YES | Full URL of the page the user lands on when they click the search result. |
+| query | STRING | YES | User search query. This is a zero-length string when is_anonymised_query is true.  |
 | is_anonymized_query | BOOL | YES | Indicates whether the query has been anonymised to protect user privacy. |
 | country | STRING | YES | Country from which the query was made, in ISO 3166-1 alpha-3 format. |
 | search_type | STRING | YES | Type of Google search associated with the row, such as web, image, video, news, Discover or Google News. |
