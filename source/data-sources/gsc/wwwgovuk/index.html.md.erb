@@ -1,7 +1,7 @@
 ---
 title: GOV.UK Search Console
 weight: 5
-last_reviewed_on: 2026-12-07
+last_reviewed_on: 2026-12-08
 review_in: 18 months
 ---
 
@@ -27,24 +27,29 @@ This data is stored in the europe-west 2 region (London).
 The dataset contains two partitioned tables.
 The `searchdata_site_impression` table contains performance data for the GOV.UK property aggregated at the site/property level.
 The `searchdata_url_impression` table contains performance data for the GOV.UK property aggregated by URL.
+
+There are also materialised views for these tables.
+The `searchdata_site_impression_click_data_only` is a materialised view of the site table, with 'is_anonymized_query' removed. Source rows with at least one click are retained, including all their impressions, whether or not each individual impression resulted in a click. Rows with zero clicks are excluded before aggregation. Consequently, impression totals and average search positions calculated from this table may differ from those calculated using the full dataset. 
+The `searchdata_url_impression_click_data_only` is a materialised view of the URL table, with all the fields beginning with 'is_' removed. Source rows with at least one click are retained, including all their impressions, whether or not each individual impression resulted in a click. Rows with zero clicks are excluded before aggregation. Consequently, impression totals and average search positions calculated from this table may differ from those calculated using the full dataset.
+
 More information on Search Console data can be found in [Google's documentation](https://support.google.com/webmasters/answer/12917991?hl=en).
 
 ## Schema
 
 ### Site Impressions
 
-| field name | type | mode |
-| --- | --- | --- |
-| data_date | DATE | YES |
-| site_url | STRING | YES |
-| query | STRING | YES |
-| is_anonymized_query | BOOL | YES |
-| country | STRING | YES |
-| search_type | STRING | YES |
-| device | STRING | YES |
-| impressions | INT64 | YES |
-| clicks | INT64 | YES |
-| sum_top_position | INT64 | YES |
+| field name | type | mode | description |
+| --- | --- | --- | --- |
+| data_date | DATE | YES |  Date on which the data in the row was generated, in Pacific Time. |
+| site_url | STRING | YES | https://www.gov.uk/ |
+| query | STRING | YES | Full URL of the page the user lands on when they click the search result. |
+| is_anonymized_query | BOOL | YES | Indicates whether the query has been anonymised to protect user privacy. |
+| country | STRING | YES | Country from which the query was made, in ISO 3166-1 alpha-3 format. |
+| search_type | STRING | YES | Type of Google search associated with the row, such as web, image, video, news, Discover or Google News. |
+| device | STRING | YES | Type of device from which the query was made. |
+| impressions | INT64 | YES | The number of impressions for this row. In general, an impression is counted whenever an item appears in the current page of results, regardless of whether the item is scrolled into view. |
+| clicks | INT64 | YES | The number of clicks for this row. For most result types, any click that sends the user away from the Google platform is counted as a click. |
+| sum_top_position | INT64 | YES | Sum of the highest search-result position of the site for each impression represented by the row (zero is the top position). When aggregating multiple rows, average position can be calculated as (SUM(sum_top_position) / SUM(impressions)) + 1.
 
 
 ### URL Impressions
