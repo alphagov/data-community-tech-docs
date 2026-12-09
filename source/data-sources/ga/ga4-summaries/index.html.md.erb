@@ -1,7 +1,7 @@
 ---
 title: GOV.UK GA4 summary tables
 weight: 4
-last_reviewed_on: 2026-09-10
+last_reviewed_on: 2026-12-09
 review_in: 6 months
 hide_in_navigation: false
 ---
@@ -47,6 +47,23 @@ In addition, everyone who requests and is granted access to the GOV.UK GA4 data 
 
 </details>
 
+<details markdown="1">
+<summary>navigation_events</summary>
+
+| Field name | Type | Mode | Description |
+| --- | --- | --- | --- |
+| event_date | DATE | NULLABLE | The date the event occurred. |
+| event_name | STRING | NULLABLE | The name of the GA4 event. In this table it can be 'navigation', 'information_click' or 'file_download'. |
+| cleaned_page_location | STRING | NULLABLE | The page path (the page_location without the protocol, hostname, and query string). |
+| canonical_url | STRING | NULLABLE | The canonical URL of the page, taken from the page header. |
+| link_domain | STRING | NULLABLE | The destination domain of a link. |
+| link_url | STRING | NULLABLE | The href attribute of a link. |
+| type | STRING | NULLABLE | The type of feature the user interacted with e.g. accordion, footer etc. |
+| outbound | STRING | NULLABLE | 'true' if a link click leads away from www.gov.uk |
+| event_count | INTEGER | NULLABLE | Number of events recorded for the combination of fields represented by the row |
+| sessions_with_event | INTEGER | NULLABLE | Number of distinct sessions for the combination of fields represented by the row |
+
+</details>
 
 ### Retention
 At present, there is no default table expiry set up for these tables, and no agreed data retention period.
