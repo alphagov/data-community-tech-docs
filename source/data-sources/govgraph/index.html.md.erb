@@ -1,7 +1,7 @@
 ---
 title: GOV.UK Knowledge Graph
 weight: 10
-last_reviewed_on: 2026-12-03
+last_reviewed_on: 2026-12-10
 review_in: 18 months
 ---
 
@@ -112,13 +112,13 @@ In this table, different sections or chapters of a content item are kept as sepa
 | field name | mode | type | description | notes |
 | --- | --- | --- | --- | --- |
 | url | NULLABLE | STRING | URL of a page | Includes hostname and protocol, e.g. `https://www.gov.uk/government/publications/low-pay-commission-research-2024` |
-| documentType | REQUIRED | STRING | The kind of thing that a page is about | |
-| contentId | REQUIRED | STRING | The ID of the content item of a page | Multiple URLs can have the same contentId |
-| locale | REQUIRED | STRING | The ISO 639-1 two-letter code of the language of an edition on GOV.UK | |
-| publishing_app | REQUIRED | STRING | The application that published a content item on GOV.UK | |
+| documentType | REQUIRED | STRING | The type of content represented by the page. | |
+| contentId | REQUIRED | STRING | The unique identifier of the content item. A content item may have one document for each locale, with each document having one or more editions. | Multiple URLs can have the same contentId |
+| locale | REQUIRED | STRING | The locale of the document, such as ‘en’ for English or ‘cy’ for Welsh. Together, contentId and locale identify a document. | |
+| publishing_app | REQUIRED | STRING | The publishing application that supplied the content item to the Publishing API, recorded as the application’s hostname. | |
 | first_published_at | NULLABLE | TIMESTAMP | The date that a page was first published. Automatically determined by the publishing-api, unless overridden by the publishing application. | |
 | public_updated_at | NULLABLE | TIMESTAMP | When a page was last significantly changed (a major update). Shown to users. Automatically determined by the publishing-api, unless overridden by the publishing application. | |
-| publisher_updated_at | NULLABLE | TIMESTAMP | When a page was last changed in the Publisher app. More meaningful than 'updated_at' in the Publishing API and Content API, which is polluted by editions that are created for techy reasons rather than editing reasons, and editors of mainstream pages tend not to use 'public_updated_at'. | |
+| publisher_updated_at | NULLABLE | TIMESTAMP | When a page was last changed in the Publisher app. More meaningful than 'updated_at' in the Publishing API and Content API, as this can change for editions created for technical reasons rather than editing reasons. In addition editors of mainstream pages tend not to use 'public_updated_at'. | |
 | withdrawn_at | NULLABLE | TIMESTAMP | The date the page was withdrawn. | |
 | withdrawn_explanation | NULLABLE | STRING | The explanation for withdrawing a page | |
 | page_views | NULLABLE | INTEGER | Number of page views from GA4 over 7 recent days | |
@@ -162,7 +162,7 @@ Some fields are removed or modified for redirect and gone items.
 | phase | STRING | NULLABLE | The phase assigned to the edition. Accepted Publishing API values are alpha, beta and live. | 
 | analytics_identifier | STRING | NULLABLE | Identifier used to track the content item in analytics software. Set to NULL for ‘redirect’ and ‘gone’ items in this table | 
 | updated_at | TIMESTAMP | NULLABLE | Date and time when this edition was last updated in the Publishing API data. This field is used to select the most recent edition for each document. An update may reflect technical processing or republishing rather than an editorial change. | 
-| document_type | STRING | NULLABLE | The type of content represented by this edition, used to distinguish content that may share the same schema. If the ‘unpublishing_type’ field is ‘redirect’ or ‘gone’, the value will be replaced by the unpublishing type. | 
+| document_type | STRING | NULLABLE | The type of content represented by this edition. If the ‘unpublishing_type’ field is ‘redirect’ or ‘gone’, the value will be replaced by the unpublishing type. | 
 | schema_name | STRING | NULLABLE | Name of the content schema e.g. ‘publication’, ‘news_article’, ‘speech’. If the ‘unpublishing_type’ field is ‘redirect’ or ‘gone’, the value will be replaced by the unpublishing type. | 
 | first_published_at | TIMESTAMP | NULLABLE | Date and time recorded as the first publication of the content item. It is automatically determined by the Publishing API unless a value is supplied by the publishing application. Set to NULL for ‘redirect’ and ‘gone’ items in this table. | 
 | base_path | STRING | NULLABLE | The path used by the content item on GOV.UK, excluding the hostname, protocol and query string. | 
