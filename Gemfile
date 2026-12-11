@@ -14,6 +14,6 @@ gem 'kramdown-mermaid'
 
 gem "govuk_publishing_components"
 gem 'dotenv', '< 3.0'
-gem 'activestorage', '8.0.5.2'
+gem 'activestorage', '8.1.4.1'
 
 gem 'kramdown'
