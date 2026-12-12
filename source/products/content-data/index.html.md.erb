@@ -1,11 +1,9 @@
 ---
 title: Content Data app
 weight: 34
-last_reviewed_on: 2026-08-27
+last_reviewed_on: 2026-12-12
 review_in: 18 months
 ---
-
-
 
 # Content Data app
 
@@ -52,7 +50,7 @@ This contains all the metrics stored (GA4, feedback and word count/reading time)
 ## How the Content Data app works
 
 The Content Data app is a Ruby on Rails app which imports page performance metrics into a data warehouse.
-These metrics are then exposed via an API and displayed in scorecards and charts on a website for easy use by civil servants across govermnment.
+These metrics are then exposed via an API and displayed in scorecards and charts on a website for easy use by civil servants across government.
 Further technical documentation can be found on the [Developer docs](https://docs.publishing.service.gov.uk/repos/content-data-api.html) site.
 
 ### Data sources
@@ -63,10 +61,10 @@ This query is currently scheduled to run at 9:30am.
 
 A script then imports yesterday's data from the `GA4 dataform` table into Content Data every day at 9:40am UTC.
 
-If the import fails for any reason, it needs to be manually re-run. The process and SQL code to used can be found on the [Content Data backfilling page](/products/content-data/content-data-processing/).
+If the import fails for any reason, it needs to be manually re-run. The process and SQL code to use can be found on the [Content Data backfilling page](/products/content-data/content-data-processing/).
 Once the `GA4 dataform` table in BigQuery has been updated, the GOV.UK Platform Engineering team need to be alerted to re-run the import.
 
-The scheduled query is as followed:
+The scheduled query is as follows:
 
 ```SQL
 WITH
