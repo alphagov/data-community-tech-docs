@@ -5,8 +5,6 @@ last_reviewed_on: 2024-04-24
 review_in: 6 months
 ---
 
-
-
 # GovSearch
 
 GovSearch is a tool to help content designers find content on GOV.UK.
@@ -17,7 +15,8 @@ The production version of the app is available at [https://gov-search.service.go
 
 ## Technology
 
-GovSearch runs on GCP (Google Cloud Platform).  Most of the data is obtained from GOV.UK via the [GOV.UK S3 Mirror](/data-sources/govuk-s3-mirror), which fetches nightly GOV.UK database backups and makes them available in a GCP bucket.
+GovSearch runs on GCP (Google Cloud Platform).
+Most of the data is obtained from GOV.UK via the [GOV.UK S3 Mirror](/data-sources/govuk-s3-mirror), which fetches nightly GOV.UK database backups and makes them available in a GCP bucket.
 
 The website is written in Typescript, using the Express framework.  It fetches search results from BigQuery.
 
@@ -25,7 +24,7 @@ The website is written in Typescript, using the Express framework.  It fetches s
 
 The source code of the GCP configuration and data preparation is [alphagov/govuk-knowledge-graph-gcp](https://github.com/alphagov/govuk-knowledge-graph-gcp).
 
-The  source code of the website is [alphagov/govuk-knowledge-graph-search](https://github.com/alphagov/govuk-knowledge-graph-search).
+The source code of the website is [alphagov/govuk-knowledge-graph-search](https://github.com/alphagov/govuk-knowledge-graph-search).
 
 ### Data pipeline
 
@@ -41,7 +40,7 @@ Every day:
 
 - GovSearch: available at [https://gov-search.service.gov.uk](https://gov-search.service.gov.uk). GovSearch is available 24/7 but might be missing some data for a few minutes at about 6am when BigQuery tables are deleted and repopulated.
 
-While Gov Search is the normal way to use the service, the Neo4j frontend allows for more complex searches using the Cypher language.
+While GovSearch is the normal way to use the service, the Neo4j frontend allows for more complex searches using the Cypher language.
 
 See the documentation of the [Knowledge Graph Data Pipeline](/tools/govgraph) for more information about the batch data updates.
 
