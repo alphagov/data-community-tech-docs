@@ -46,22 +46,7 @@ are required.
 
 ## How to access the data
 
-People who are in the following Google Groups have read access to the
-[`govuk-s3-mirror_govuk-integration-database-backups` Cloud Storage
-bucket](https://console.cloud.google.com/storage/browser/govuk-s3-mirror_govuk-integration-database-backups).
-The specific access permission is
-[`roles/storage.objectViewer`](https://cloud.google.com/storage/docs/access-control/iam-roles#standard-roles).
-
-- group:data-engineering@digital.cabinet-office.gov.uk
-
-This is configured in the file
-[`terraform/transfer.tf`](https://github.com/alphagov/govuk-s3-mirror/tree/main/terraform/transfer.tf).
-
-Individual access can be given by adding an email address to that file.  For
-example, `"user:firstname.lastname@digital.cabinet-office.gov.uk"`.
-
-A service account can be given access by adding its email address to that file.
-For example, `"serviceAccount:accountname@projectname.iam.gserviceaccount.com"`.
+Access is controlled via Terraform and restricted to the Insights and Analytics team. 
 
 ## Notifications of new files
 
