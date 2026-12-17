@@ -17,3 +17,4 @@ gem 'dotenv', '< 3.0'
 gem 'activestorage', '8.1.4.1'
 
 gem 'kramdown'
+gem 'json', '< 2.10'
