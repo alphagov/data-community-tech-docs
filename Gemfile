@@ -12,9 +12,9 @@ gem 'tzinfo-data', platforms: [:mswin, :mingw, :x64_mingw, :jruby]
 gem 'govuk_tech_docs'
 gem 'kramdown-mermaid'
 
-gem "govuk_publishing_components"
+gem "govuk_publishing_components", require: false
 gem 'dotenv', '< 3.0'
-gem 'activestorage', '8.1.4.1'
+gem 'activestorage', '8.1.4.1', require: false
 
 gem 'kramdown'
 gem 'json', '< 2.10'
