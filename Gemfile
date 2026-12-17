@@ -13,8 +13,8 @@ gem 'govuk_tech_docs'
 gem 'kramdown-mermaid'
 
 gem "govuk_publishing_components", require: false
-gem 'dotenv', '< 3.0'
 gem 'activestorage', '8.1.4.1', require: false
+gem 'dotenv', '< 4.0'
 
 gem 'kramdown'
 gem 'json', '< 2.10'
