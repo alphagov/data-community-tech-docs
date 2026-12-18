@@ -17,5 +17,5 @@ gem 'activestorage', '8.1.4.1', require: false
 gem 'dotenv', '< 4.0'
 
 gem 'kramdown'
-gem 'json', '< 2.10'
+gem 'json', '< 3.4'
 gem 'sass-embedded', '< 2.0'

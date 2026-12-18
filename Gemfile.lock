@@ -214,7 +214,7 @@ GEM
       pp (>= 0.6.0)
       rdoc (>= 4.0.0)
       reline (>= 0.4.2)
-    json (2.9.1)
+    json (3.3.0)
     kramdown (2.6.1)
       rexml (>= 3.4.4)
     kramdown-mermaid (0.1.2)
@@ -665,7 +665,7 @@ DEPENDENCIES
   dotenv (< 4.0)
   govuk_publishing_components
   govuk_tech_docs
-  json (< 2.10)
+  json (< 3.4)
   kramdown
   kramdown-mermaid
   sass-embedded (< 2.0)
