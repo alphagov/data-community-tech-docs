@@ -18,4 +18,4 @@ gem 'dotenv', '< 4.0'
 
 gem 'kramdown'
 gem 'json', '< 2.10'
-gem 'sass-embedded', '< 2.0'
+gem 'sass-embedded', '< 3.0'
